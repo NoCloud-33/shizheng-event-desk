@@ -1,0 +1,87 @@
+{
+  "executedAt": "2026-12-11T04:39:19.982Z",
+  "targetURL": "http://127.0.0.1:8890/",
+  "results": [
+    {
+      "name": "网页可加载且无脚本异常",
+      "passed": true
+    },
+    {
+      "name": "四类时间各自显示，未知时间不补造",
+      "passed": true
+    },
+    {
+      "name": "说法与证据、历史版本可查看",
+      "passed": true
+    },
+    {
+      "name": "键盘打开、退出弹窗后焦点返回",
+      "passed": true
+    },
+    {
+      "name": "传闻入链但不改变当前结论",
+      "passed": true
+    },
+    {
+      "name": "重复材料不会增加来源数",
+      "passed": true
+    },
+    {
+      "name": "无关事项进入待关联队列，可忽略",
+      "passed": true
+    },
+    {
+      "name": "缺披露日期的官方材料不改变状态",
+      "passed": true
+    },
+    {
+      "name": "关注后核对更正材料，产生新版本和通知",
+      "passed": true
+    },
+    {
+      "name": "页面刷新保留当前版本与关注状态",
+      "passed": true
+    },
+    {
+      "name": "证据摘要可下载且含来源和状态",
+      "passed": true
+    },
+    {
+      "name": "恢复初始数据清除测试材料和通知",
+      "passed": true
+    },
+    {
+      "name": "沙盒进展和传闻不会回退已演示状态",
+      "passed": true
+    },
+    {
+      "name": "否认与过期追加版本，真实初始材料保留",
+      "passed": true
+    },
+    {
+      "name": "原始PDF本地可访问，精确金额和来源日期一致",
+      "passed": true
+    },
+    {
+      "name": "关键事实和版本可跳回触发来源",
+      "passed": true
+    },
+    {
+      "name": "375px 页面与表单无横向溢出",
+      "passed": true
+    },
+    {
+      "name": "768px 页面与表单无横向溢出",
+      "passed": true
+    },
+    {
+      "name": "1024px 页面与表单无横向溢出",
+      "passed": true
+    },
+    {
+      "name": "1440px 页面与表单无横向溢出",
+      "passed": true
+    }
+  ],
+  "pageErrors": []
+}

@@ -1,0 +1,12 @@
+{
+  "file": "demo/事证-产品演示.mp4",
+  "durationSeconds": 109.12,
+  "sizeBytes": 4278594,
+  "width": 1440,
+  "height": 960,
+  "videoCodec": "H.264",
+  "audioCodec": "AAC",
+  "decodeExitCode": 0,
+  "meanVolumeDB": -18.9,
+  "visualReview": "6 scene frames inspected; captions, real inputs and notification visible"
+}

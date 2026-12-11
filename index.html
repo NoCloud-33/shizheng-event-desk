@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="description" content="投资事件情报与证据时间线演示产品">
+  <title>事证 · 投资事件情报</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">跳到主要内容</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="事证首页">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><strong>事证</strong><small>MARKET INTELLIGENCE</small></span>
+      </a>
+      <div class="workspace-switch">
+        <span class="workspace-avatar">研</span>
+        <span class="workspace-copy"><b>研究工作台</b><small>个人空间</small></span>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="nav-label">工作区</div>
+      <nav class="primary-nav" aria-label="主导航">
+        <button class="nav-item active" data-view="events"><span class="nav-icon">▤</span><span>事件脉络</span><span class="nav-count">1</span></button>
+        <button class="nav-item" data-view="watchlist"><span class="nav-icon">☆</span><span>关注标的</span></button>
+        <button class="nav-item" data-view="sources"><span class="nav-icon">◫</span><span>来源资料库</span></button>
+      </nav>
+      <div class="nav-label nav-label-row"><span>我的关注</span><button class="plain-icon" id="addWatch" aria-label="添加关注">＋</button></div>
+      <div class="watch-list" id="watchList"></div>
+      <div class="sidebar-bottom">
+        <div class="data-health"><span class="health-dot"></span><span><b>历史材料演示集</b><small>材料截至 2025.08.22</small></span></div>
+        <div class="profile-button"><span class="profile-avatar">研</span><span><b>个人研究空间</b><small>资料保存在本机</small></span></div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="mainContent" tabindex="-1">
+      <header class="topbar">
+        <div class="crumb"><span>研究工作台</span><span class="crumb-slash">/</span><b id="crumbCurrent">事件脉络</b></div>
+        <div class="top-actions">
+          <label class="search-box"><span class="search-icon">⌕</span><input id="globalSearch" type="search" placeholder="搜索公司、事件或来源"><kbd>⌘ K</kbd></label>
+          <button class="icon-button" id="refreshButton" title="刷新演示数据" aria-label="刷新演示数据"><span>↻</span></button>
+          <button class="icon-button notification-button" id="notificationButton" title="通知" aria-label="查看通知"><span>♧</span><i></i></button>
+          <button class="help-button" id="helpButton">使用说明</button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-mark"></span> MARKET EVENT INTELLIGENCE <span class="demo-pill">交互演示</span></div>
+            <h1 id="pageTitle">事件脉络</h1>
+            <p id="pageSubtitle">跟进事件如何演化，让每个结论都能回到原始证据。</p>
+          </div>
+          <div class="heading-actions">
+            <button class="button button-secondary" id="exportButton"><span class="button-glyph">↗</span>导出证据摘要</button>
+            <button class="button button-secondary" id="importTextButton"><span class="button-glyph">＋</span>录入材料</button>
+            <button class="button button-primary" id="newMaterialButton"><span class="button-glyph">↻</span>演示状态变化</button>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="事件概览">
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">跟踪事件</span><span class="metric-icon violet">▤</span></div>
+            <div class="metric-value" id="metricEvents">1<span>个</span></div>
+            <div class="metric-foot">当前演示集中的独立事件</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">待核验线索</span><span class="metric-icon amber">⌕</span></div>
+            <div class="metric-value" id="metricPending">1<span>条</span></div>
+            <div class="metric-foot">等待更多公开材料确认</div>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span class="metric-label">一手来源占比</span><span class="metric-icon green">◈</span></div>
+            <div class="metric-value" id="metricPrimary">68<span>%</span></div>
+            <div class="metric-foot">按当前已归档来源计算</div>
+          </article>
+          <article class="metric-card update-metric">
+            <div class="metric-top"><span class="metric-label">最近资料整理</span><span class="metric-icon blue">◷</span></div>
+            <div class="metric-value metric-time" id="metricUpdated">10:01<span>今天</span></div>
+            <div class="metric-foot"><span class="live-dot"></span>本地演示数据</div>
+          </article>
+        </section>
+
+        <section class="main-grid">
+          <div class="primary-column">
+            <div class="section-toolbar">
+              <div class="toolbar-title"><h2 id="listTitle">重点事件</h2><span class="result-count" id="resultCount">12</span></div>
+              <div class="toolbar-controls">
+                <div class="segmented" role="tablist" aria-label="事件筛选">
+                  <button class="segment active" data-filter="all">全部</button>
+                  <button class="segment" data-filter="official">官方披露</button>
+                  <button class="segment" data-filter="watch">待核验</button>
+                </div>
+                <button class="sort-button" id="sortButton">披露倒序 <span>⇅</span></button>
+              </div>
+            </div>
+
+            <article class="event-card selected" id="selectedEventCard">
+              <div class="event-card-top">
+                <div class="event-identity">
+                  <span class="company-logo eastbuy-logo">东</span>
+                  <div><div class="company-row"><b>东方甄选</b><span class="stock-code">01797.HK</span><span class="exchange-dot">港</span></div><span class="industry-label">消费 · 直播电商</span></div>
+                </div>
+              </div>
+              <div class="event-card-body">
+                <div class="event-kicker"><span class="event-type">股权交易</span><span class="kicker-sep">·</span><span>业务关系调整</span></div>
+                <h3>与辉同行股权处置</h3>
+                <p>公司公告披露股权出售安排。现有演示材料支持“交易已披露”，交割状态仍需后续公开材料核验。</p>
+              </div>
+              <div class="event-card-meta">
+                <span class="status-pill status-review"><i></i>交割待核验</span>
+                <span class="meta-item"><span class="mini-icon">◷</span>披露于 2024.07.25</span>
+                <span class="meta-item"><span class="mini-icon">▧</span><b id="sourceCount">1</b> 条来源</span>
+              </div>
+              <div class="event-card-bottom">
+                <div class="source-faces"><span class="source-face source-face-hk">港</span><span class="source-face source-face-ai">官</span></div>
+                <span class="bottom-label">状态结论可回溯</span>
+                <span class="card-arrow">↗</span>
+              </div>
+            </article>
+
+            <div class="empty-event-card">
+              <div class="empty-icon">＋</div>
+              <div><b>从一条公开材料开始追踪</b><span>导入公告、新闻或研报，自动归入事件脉络。</span></div>
+              <button id="importButton">添加材料 <span>→</span></button>
+            </div>
+
+            <div class="list-note"><span class="note-shield">◇</span> 事件状态依据可见证据更新；材料缺失时保留待核验状态。</div>
+          </div>
+
+          <div class="detail-column">
+            <article class="detail-card event-detail-card">
+              <div class="detail-heading">
+                <div><div class="detail-overline">EVENT BRIEF <span class="brief-live"><i></i>历史案例</span></div><h2>与辉同行股权处置</h2></div>
+                <button class="watch-button" id="watchButton"><span class="watch-star">☆</span><span>关注事件</span></button>
+              </div>
+              <div class="company-chips"><span class="company-chip">东方甄选</span><span class="code-chip">01797.HK</span><span class="kind-chip">股权交易</span></div>
+              <div class="conclusion-box">
+                <div class="conclusion-icon"><span>✓</span></div>
+                <div class="conclusion-copy"><span class="conclusion-label">当前状态 · 有证据支持</span><b id="currentConclusion">股权出售安排已披露，交割状态待核验</b><p id="conclusionExplanation">公告确认交易安排与对价；目前演示资料未包含后续交割确认文件，因此不推断交易已完成。</p></div>
+                <span class="conclusion-strength">一手披露</span>
+              </div>
+              <div class="case-boundary">历史材料截至 <b>2025.08.22</b> · 非实时跟踪 · <a href="#source-issuer-annual" data-source-jump="issuer-annual">当前状态依据 ↗</a></div>
+
+              <div class="detail-tabs" role="tablist">
+                <button class="detail-tab active" data-tab="timeline">证据时间线 <span id="timelineBadge">1</span></button>
+                <button class="detail-tab" data-tab="claims">说法与证据 <span>2</span></button>
+                <button class="detail-tab" data-tab="versions">版本记录</button>
+              </div>
+
+              <div class="timeline-controls">
+                <div class="timeline-title"><b id="activeTabTitle">事件时间线</b><span id="timelineHint">按披露时间排序 · 1 条材料</span></div>
+                <button class="filter-button" id="timeFilter">四类时间 <span>ⓘ</span></button>
+              </div>
+              <div class="timeline" id="timeline"></div>
+              <div class="timeline-end" id="timelineEnd"><span></span><b>目前已展示全部可核验材料</b><span></span></div>
+              <div class="last-checked"><span class="checked-icon">↻</span>资料整理于 <b id="lastUpdated">2026-12-11 10:01</b><span class="timezone-label">北京时间</span></div>
+            </article>
+          </div>
+
+          <aside class="insights-column">
+            <article class="insight-card current-status-card">
+              <div class="insight-heading"><div><span class="insight-eyebrow">STATUS CHECK</span><h3>当前结论</h3></div></div>
+              <div class="status-summary"><span class="status-illustration">✓</span><div><b id="statusSummary">交易安排已披露</b><span id="statusSub">等待交割材料确认</span></div></div>
+              <div class="status-detail">
+                <div><span class="detail-dot confirmed"></span><span>公告已披露</span><b>已确认</b></div>
+                <div><span class="detail-dot pending"></span><span>具体交割时刻</span><b class="pending-text">待核验</b></div>
+              </div>
+              <button class="text-action" id="showEvidenceButton">查看判断依据 <span>→</span></button>
+            </article>
+
+            <article class="insight-card evidence-card">
+              <div class="insight-heading"><div><span class="insight-eyebrow">EVIDENCE MIX</span><h3>证据构成</h3></div><span class="evidence-total">1 份</span></div>
+              <div class="evidence-meter"><span class="meter-primary"></span><span class="meter-secondary"></span><span class="meter-open"></span></div>
+              <div class="evidence-legend"><div><i class="legend-primary"></i><span>已核对一手材料</span><b id="legendOfficial">4</b></div><div><i class="legend-secondary"></i><span>其他材料</span><b id="legendMedia">0</b></div><div><i class="legend-open"></i><span>待核实传闻</span><b id="legendPending">0</b></div></div>
+              <p class="independence-note">4份初始材料来自同一发行人，不代表4个独立来源互证。</p>
+              <div class="source-quality"><span class="quality-icon">◇</span><span>来源权重说明</span><button id="weightHelp">查看 <span>↗</span></button></div>
+            </article>
+
+            <article class="insight-card key-facts-card">
+              <div class="insight-heading"><div><span class="insight-eyebrow">KEY FACTS</span><h3>关键事实</h3></div><span class="fact-count">2 项</span></div>
+              <div id="keyFacts"></div>
+              <div class="fact-disclaimer">关键数字均指向原始披露，金额含义按原文口径解释。</div>
+            </article>
+
+            <article class="insight-card follow-card">
+              <div class="follow-heading"><div class="follow-avatar eastbuy-logo">东</div><div><b>东方甄选</b><span>01797.HK · 港股</span></div><button class="follow-action" id="followStock">＋ 关注</button></div>
+              <div class="follow-foot"><span class="watching-dot"></span>关注后可在状态变化时收到提醒</div>
+            </article>
+          </aside>
+        </section>
+
+        <footer class="page-footer"><span><b>事证</b> · 投资事件情报与证据时间线</span><span>演示数据集 · 关键结论均可查看依据</span><a href="README.md">产品说明 <span>↗</span></a></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      <div class="modal-symbol">✦</div>
+      <div class="modal-kicker">SANDBOX · 仅本地演示</div>
+      <h2 id="modalTitle">模拟一条新材料</h2>
+      <p class="modal-intro">选择一种材料，观察证据时间线和当前结论如何随版本变化。模拟内容会明确标记，不会伪装成真实披露。</p>
+      <div class="scenario-list">
+        <button class="scenario-option" data-scenario="update"><span class="scenario-icon icon-update">↗</span><span><b>补充官方进展</b><small>新增一条交割进度材料，更新当前状态。</small></span><span class="scenario-radio"></span></button>
+        <button class="scenario-option" data-scenario="correction"><span class="scenario-icon icon-correction">↻</span><span><b>模拟更正公告</b><small>展示旧结论如何被新版本更正并留痕。</small></span><span class="scenario-radio"></span></button>
+        <button class="scenario-option" data-scenario="denial"><span class="scenario-icon icon-correction">×</span><span><b>模拟官方否认</b><small>否认仅作用于被否认说法，保留交易事实。</small></span><span class="scenario-radio"></span></button>
+        <button class="scenario-option" data-scenario="expiration"><span class="scenario-icon icon-rumor">◷</span><span><b>模拟事项过期</b><small>有效期届满后追加版本，不删除旧记录。</small></span><span class="scenario-radio"></span></button>
+        <button class="scenario-option" data-scenario="rumor"><span class="scenario-icon icon-rumor">?</span><span><b>加入未核实传闻</b><small>保留为线索，不升级为已确认事实。</small></span><span class="scenario-radio"></span></button>
+      </div>
+      <div class="modal-foot"><span><span class="modal-lock">◇</span>沙盒变更仅保存在当前浏览器</span><button class="button button-primary" id="applyScenario" disabled>应用演示材料</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="intakeBackdrop" hidden>
+    <section class="modal intake-modal" role="dialog" aria-modal="true" aria-labelledby="intakeTitle">
+      <button class="modal-close" id="intakeClose" aria-label="关闭">×</button>
+      <div class="modal-symbol">＋</div>
+      <div class="modal-kicker">SOURCE INTAKE · 材料归档</div>
+      <h2 id="intakeTitle">录入一条公开材料</h2>
+      <p class="modal-intro">粘贴你有权使用的材料摘要。系统会判断是否属于当前事件、标记说法类型并保留时间和来源。</p>
+      <form id="intakeForm">
+        <div class="intake-grid">
+          <label>材料标题<input id="intakeTitleField" required maxlength="120" placeholder="例如：公司公告股权交易进展"></label>
+          <label>发布主体<input id="intakePublisher" required maxlength="60" placeholder="公司公告 / 新闻媒体 / 研报"></label>
+          <label>材料类型<select id="intakeKind"><option value="company-announcement">公司公告</option><option value="news">新闻报道</option><option value="research">研报观点</option><option value="interaction">投资者互动</option><option value="social">社交媒体线索</option></select></label>
+          <label>来源链接<input id="intakeUrl" type="url" placeholder="https://…"></label>
+          <label>事件日期<input id="intakeEventDate" type="date"></label>
+          <label>披露日期<input id="intakeDisclosureDate" type="date"></label>
+        </div>
+        <label class="intake-body-label">材料内容<textarea id="intakeBody" required maxlength="12000" rows="5" placeholder="粘贴摘要或关键段落。请保留原文中的时间、主体和数字。"></textarea></label>
+        <div class="intake-hint"><span class="hint-dot"></span><span id="aiAdapterStatus">本地规则演示 · 配置服务端模型后可启用 AI 结构化抽取</span><button type="button" id="aiAdapterCheck">检查模型服务</button></div>
+        <div class="modal-foot intake-foot"><span><span class="modal-lock">◇</span>启用模型时会发送当前粘贴文本；结果仍需核对来源</span><button class="button button-primary" id="submitMaterial" type="submit">识别并归档</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="notice-panel" id="noticePanel" hidden>
+    <div class="notice-panel-head"><b>通知中心</b><button id="noticeClose">×</button></div>
+    <div class="notice-list"></div>
+    <div class="notice-empty">真实状态变化会在这里提醒你。</div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

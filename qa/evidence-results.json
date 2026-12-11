@@ -1,0 +1,26 @@
+[
+  {
+    "id": "hkex-departure",
+    "page": 1,
+    "quoteMatchesPDF": true,
+    "hashMatches": true
+  },
+  {
+    "id": "hkex-disposal",
+    "page": 1,
+    "quoteMatchesPDF": true,
+    "hashMatches": true
+  },
+  {
+    "id": "issuer-interim",
+    "page": 1,
+    "quoteMatchesPDF": true,
+    "hashMatches": true
+  },
+  {
+    "id": "issuer-annual",
+    "page": 1,
+    "quoteMatchesPDF": true,
+    "hashMatches": true
+  }
+]

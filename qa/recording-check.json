@@ -1,0 +1,51 @@
+{
+  "scenes": [
+    {
+      "id": "overview",
+      "startedAtSeconds": 0,
+      "seconds": 11.05
+    },
+    {
+      "id": "origin",
+      "startedAtSeconds": 11.051,
+      "seconds": 12.04
+    },
+    {
+      "id": "facts",
+      "startedAtSeconds": 23.091,
+      "seconds": 10.26
+    },
+    {
+      "id": "claims",
+      "startedAtSeconds": 33.349,
+      "seconds": 14
+    },
+    {
+      "id": "versions",
+      "startedAtSeconds": 47.344,
+      "seconds": 10.07
+    },
+    {
+      "id": "intake",
+      "startedAtSeconds": 57.413,
+      "seconds": 15
+    },
+    {
+      "id": "unlinked",
+      "startedAtSeconds": 72.413,
+      "seconds": 11
+    },
+    {
+      "id": "sandbox",
+      "startedAtSeconds": 83.414,
+      "seconds": 14
+    },
+    {
+      "id": "export",
+      "startedAtSeconds": 97.414,
+      "seconds": 11.7
+    }
+  ],
+  "pageErrors": [],
+  "durationSeconds": 111.714
+}
